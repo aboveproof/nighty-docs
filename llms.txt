@@ -1,0 +1,77 @@
+# NightyScript Documentation (llms.txt)
+
+> Compact context for writing valid Nighty 2.6.3 Python 3.14 scripts. Paste this file into an AI chat before generating a NightyScript.
+
+## Hard rules
+
+1. Do not import `nighty`, `discord`, `discord.py`, or `discord.py-self`. Nighty injects its scripting objects at runtime.
+2. Wrap the script in `@nightyScript(name=..., author=..., description=..., usage=...)` and call the decorated function at the bottom of the file.
+3. Place standard-library and third-party imports inside the `@nightyScript` function when callbacks need them.
+4. Target Python 3.14. Use `asyncio.get_running_loop()`, avoid `asyncio.get_event_loop()` without a running loop, and avoid `asyncio.run()` inside commands or listeners.
+5. Never block the event loop. Use `aiohttp` and `await asyncio.sleep(...)` instead of `time.sleep()`.
+6. Use `forwardEmbedMethod(channel_id=..., title=..., content=..., image=...)` for legacy embeds, or `slashReply()` / `discord_bot.ui.LayoutView` (Components V2) for slash commands. Do not use `discord.Embed`.
+
+## Injected globals
+
+- `@nightyScript(name, author, description, usage)`: Registers the script.
+- `bot`: Discord selfbot client (`@bot.command`, `@bot.listen`, `bot.add_listener`, `bot.remove_listener`, `bot.loop`, `bot.user`).
+- `bot_app`: Nighty's application bot for slash commands.
+- `discord_bot`: Runtime Discord namespace (`Interaction`, `User`, `Member`, `Role`, `Attachment`, `ButtonStyle`, `InteractionResponseType`, `discord_bot.ui`).
+- `app_commands`: Slash command decorators (`describe`, `choices`, `rename`, `Range`, `Choice`, `autocomplete`).
+- `@slashCommand(name, description, group=None, group_description=None, nsfw=False)`: Registers native slash commands. Keep `@slashCommand` above `app_commands.*` decorators.
+- `await slashReply(interaction, content, title=None, image=None, thumbnail=None, show_thumbnail=True)`: Sends a themed reply respecting Private, Force-private, and Forward settings.
+- `getConfigData() -> dict` and `updateConfigData(key, value)`: Shared scalar config store. Prefix keys with the script name.
+- `getScriptsPath() -> str`: Path to Nighty's scripts directory. Store JSON files under `Path(getScriptsPath()) / "json"`.
+- `print(msg, type_="INFO" | "SUCCESS" | "WARNING" | "ERROR")`: Nighty console logger.
+- `Tab`, `UI`: Native UI scripting classes.
+- `socketio`, `evaluate_js`: Browser hooks for CUI custom elements.
+
+## Native UI hierarchy
+
+```text
+Tab
+└── CardContainer (tab.create_container(type="rows" | "columns", width="full" | "auto", height="auto" | "full", gap=0..10))
+    └── Card (container.create_card(width="full" | "auto", height="auto" | "full", gap=0..10))
+        ├── Group (card.create_group(type="rows" | "columns", gap=0..10, full_width=True))
+        └── UI element (UI.Text, UI.Button, UI.Input, UI.Image, UI.Toggle, UI.Select, UI.Checkbox, UI.Table)
+```
+
+Built-in `Tab` icons:
+`report`, `chart`, `two_way`, `inbox`, `star`, `search`, `variants`, `message`, `users`, `history`, `clean`, `magic`, `eraser`, `convert`, `cloud`, `calc`, `calendar`, `key`, `gift`, `trophy`, `book`, `sun`, `cart`, `pill`, `bookmark`, `mail`, `bear`, `heart`, `music`, `umbrella`, `tube`, `palette`, `lock`, `fire`, `preferences`, `power`, `share`, `bell`, `trash`, `nitro`.
+
+Call `tab.render()` after creating elements. Send toasts with `tab.toast(title, description, "INFO" | "SUCCESS" | "ERROR")`.
+
+## Reload safety pattern
+
+Nighty keeps the Python process running across script reloads. Store tasks and listeners on `bot` under a script-specific key and close the previous load first:
+
+```python
+RUNTIME_KEY = "_my_script_runtime"
+previous = getattr(bot, RUNTIME_KEY, None)
+if isinstance(previous, dict):
+    previous["closed"] = True
+    for task in list(previous.get("tasks", set())):
+        if task and not task.done():
+            task.cancel()
+    for event_name, handler in previous.get("listeners", []):
+        bot.remove_listener(handler, event_name)
+
+runtime = {"closed": False, "tasks": set(), "listeners": []}
+setattr(bot, RUNTIME_KEY, runtime)
+```
+
+## Full documentation map
+
+- [README.md](README.md): Overview and quick start
+- [docs/getting-started.md](docs/getting-started.md): Installing scripts, Scripts tab workflow, and `json/` storage
+- [docs/python-runtime.md](docs/python-runtime.md): Python 3.14 compatibility and local `py_compile` checks
+- [docs/runtime-helpers.md](docs/runtime-helpers.md): Complete injected globals reference
+- [docs/events.md](docs/events.md): `@bot.listen`, reload cleanup, and Custom Features vs Python
+- [docs/ui-scripting.md](docs/ui-scripting.md): Native Tab, CardContainer, Card, Group, and UI elements
+- [docs/slash-commands.md](docs/slash-commands.md): `@slashCommand`, options, groups, autocomplete, and `slashReply()`
+- [docs/components-v2.md](docs/components-v2.md): `discord_bot.ui.LayoutView`, containers, sections, and buttons
+- [docs/cui.md](docs/cui.md): Custom HTML elements, callbacks, and browser reloads
+- [docs/reload-safety.md](docs/reload-safety.md): Tasks, listeners, Socket.IO, and atomic Windows JSON writes
+- [docs/troubleshooting.md](docs/troubleshooting.md): Common errors and fixes
+- [templates/starter_script.py](templates/starter_script.py): Copy-paste starter script
+- [example-scripts/README.md](example-scripts/README.md): Categorized index of 36 working scripts

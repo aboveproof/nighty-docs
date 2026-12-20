@@ -1,0 +1,65 @@
+name: Bug or Doc Issue
+description: Report a broken example, outdated Nighty API, or documentation error
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report broken NightyScript examples, outdated Nighty API details, or doc errors here.
+        For Nighty app crashes, license issues, or WebView2 problems, use https://docs.nighty.one or the official Nighty Support Discord.
+
+  - type: input
+    id: nighty_version
+    attributes:
+      label: Nighty version
+      placeholder: "e.g. Nighty 2.6.3 (Python 3.14)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: interface
+    attributes:
+      label: Interface used
+      options:
+        - Nighty Desktop (Windows)
+        - Nighty Web Interface
+    validations:
+      required: true
+
+  - type: dropdown
+    id: load_state
+    attributes:
+      label: Script load state
+      options:
+        - Freshly loaded
+        - Reloaded in Scripts tab
+        - Browser page refreshed (CUI)
+    validations:
+      required: true
+
+  - type: textarea
+    id: action
+    attributes:
+      label: What happened and what action triggered it?
+      placeholder: Describe the command, UI click, or event that caused the issue.
+    validations:
+      required: true
+
+  - type: textarea
+    id: console_error
+    attributes:
+      label: Full Nighty console error
+      render: text
+      placeholder: Paste the full Python traceback or console output (remove tokens and webhook URLs).
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Smallest script that reproduces it
+      render: python
+      placeholder: Paste a minimal @nightyScript snippet that reproduces the issue.
+    validations:
+      required: false

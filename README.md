@@ -40,20 +40,33 @@
 
 | Guide | Covers |
 | --- | --- |
+| [Getting started](docs/getting-started.md) | Installing `.py` scripts, Scripts tab reload workflow, and `json/` storage paths |
 | [Python 3.14 runtime](docs/python-runtime.md) | Version support, compatibility changes, dependencies, and local checks |
+| [Runtime helpers](docs/runtime-helpers.md) | Injected globals, config helpers, logging, paths, and Discord client objects |
+| [Events and listeners](docs/events.md) | `@bot.listen`, reload cleanup, filtering, and Custom Features vs Python |
 | [Native UI scripting](docs/ui-scripting.md) | Tabs, containers, cards, groups, controls, tables, callbacks, and responsive layouts |
 | [Native slash commands](docs/slash-commands.md) | Typed options, groups, autocomplete, themed replies, and sync |
 | [Discord Components V2](docs/components-v2.md) | Native layouts, containers, buttons, sections, and callbacks |
 | [CUI and custom tabs](docs/cui.md) | Custom HTML elements, callbacks, pagination, and browser reloads |
 | [Reload-safe scripts](docs/reload-safety.md) | Tasks, listeners, sockets, cleanup, and shared runtime state |
 | [Troubleshooting](docs/troubleshooting.md) | Common load, interaction, CUI, storage, and event-loop failures |
-| [Example scripts](#example-scripts) | Complete files ready to inspect and adapt |
+| [Starter template](templates/starter_script.py) | Copy-paste boilerplate with a Tab, config store, slash command, and cleanup |
+| [AI context (`llms.txt`)](llms.txt) | Single-file reference for prompting AI tools on NightyScript rules |
+| [Example scripts](example-scripts/README.md) | Categorized index of 36 complete scripts ready to inspect and adapt |
+
+## Official Nighty links
+
+This repository documents **NightyScript** (Python 3.14 scripting, native UI tabs, slash commands, Components V2, and CUI). Visit Nighty's official sites for app setup and no-code features:
+
+- [nighty.one](https://nighty.one): Product overview, downloads, and license info
+- [docs.nighty.one](https://docs.nighty.one): Official user manual covering [First Launch](https://docs.nighty.one/getting-started/first-launch), [Discord MFA Setup](https://docs.nighty.one/guides-and-tutorials/discord-mfa-setup), [App Troubleshooting](https://docs.nighty.one/troubleshooting/common-solutions-to-all-issues), and the [Custom Features Tab](https://docs.nighty.one/custom-features-tab/quickstart-guide)
+- [Nighty Support Discord](https://discord.gg/5QX4tNMMkd): Official community and support server
 
 ## Quick start
 
 ### 1. Understand the runtime
 
-Nighty 2.6.2 runs scripts on Python 3.14 inside its own process. Nighty supplies `bot`, `bot_app`, `nightyScript`, `Tab`, `UI`, configuration helpers, theme helpers, and Discord objects.
+Nighty 2.6.3 (and 2.6.2+) runs scripts on Python 3.14 inside its own process. Nighty supplies `bot`, `bot_app`, `nightyScript`, `Tab`, `UI`, `slashCommand`, `slashReply`, `discord_bot`, `app_commands`, configuration helpers, theme helpers, and Discord objects.
 
 Do not import Nighty or Discord packages:
 
@@ -347,7 +360,7 @@ Include the script name and the failed operation. Keep tokens, cookies, and webh
 
 ### Existing examples
 
-The [`example-scripts`](example-scripts) directory also covers JSON storage, configuration, event listeners, API clients, webhooks, selectors, tables, voice-message downloads, and browser automation.
+Browse the full categorized index in [`example-scripts/README.md`](example-scripts/README.md) for JSON storage, configuration, event listeners, API clients, webhooks, selectors, tables, voice-message downloads, and browser automation. Start a new script from [`templates/starter_script.py`](templates/starter_script.py).
 
 ## Limits
 
@@ -384,7 +397,7 @@ When reporting a bug, include:
 Released under the [GNU General Public License v3.0](LICENSE).
 
 <div align="center">
-  <sub>NightyScript Documentation v5.0</sub>
+  <sub>NightyScript Documentation v5.1</sub>
   <br>
   <a href="#top"><strong>Back to top</strong></a>
 </div>

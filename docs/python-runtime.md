@@ -1,8 +1,7 @@
 # Python 3.14 runtime
 
-Nighty 2.6.2 runs NightyScript on Python 3.14. Write and test scripts against
-Python 3.14 even if an older Python version is installed separately on the
-computer.
+Nighty 2.6.2 and 2.6.3 run NightyScript on Python 3.14. Write and test scripts
+against Python 3.14 even if an older Python version sits on the same machine.
 
 ## Nighty 2.6.2
 
