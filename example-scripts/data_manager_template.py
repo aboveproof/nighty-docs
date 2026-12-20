@@ -1,6 +1,6 @@
 @nightyScript(
     name="Simple Notes",
-    author="AutoGPT",
+    author="rico",
     description="Store and manage short notes.",
     usage="<p>addnote <text> | <p>notes | <p>delnote <index>"
 )

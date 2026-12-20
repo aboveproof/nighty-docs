@@ -1,6 +1,6 @@
 @nightyScript(
     name="GitHub Trending Fetcher",
-    author="AutoGPT",
+    author="rico",
     description="Fetches top GitHub trending repositories",
     usage="<p>trending",
 )

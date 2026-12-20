@@ -1,6 +1,6 @@
 @nightyScript(
     name="Role Icon Grabber",
-    author="AutoGPT",
+    author="rico",
     description="Fetch role icons and send them as images.",
     usage="<p>roleicon <role_id> OR <p>roleicons [server_id]"
 )

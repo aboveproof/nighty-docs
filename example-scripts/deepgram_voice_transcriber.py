@@ -1,6 +1,6 @@
 @nightyScript(
     name="Deepgram Voice Transcriber",
-    author="AutoGPT",
+    author="rico",
     description="Transcribe Discord voice messages using Deepgram",
     usage="<p>transcribe <message_id_or_link> OR <p>deepgramkey <api_key>"
 )

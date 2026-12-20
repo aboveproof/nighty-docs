@@ -1,6 +1,6 @@
 @nightyScript(
     name="Selective Event Example",
-    author="thedorekaczynski",
+    author="rico",
     description="Demonstrates selective event handling with JSON storage",
     usage="<p>selective addserver <server_id> OR <p>selective adduser <user_id> OR <p>selective list"
 )

@@ -46,7 +46,7 @@ button = card.create_ui_element(UI.Button, label="Save")
 ```python
 @nightyScript(
     name="UI Starter",
-    author="Your Name",
+    author="rico",
     description="Small native UI example",
     usage="Open the UI Starter tab"
 )

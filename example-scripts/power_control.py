@@ -1,6 +1,6 @@
 @nightyScript(
     name="Power Control",
-    author="OpenAI",
+    author="rico",
     description="Commands to reboot, shut down or lock the host machine.",
     usage="<p>reboot OR <p>shutdown OR <p>lock"
 )

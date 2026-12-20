@@ -1,6 +1,6 @@
 @nightyScript(
     name="Server Select",
-    author="for FReSh",
+    author="rico",
     description="Select a server from a dropdown menu.",
     usage="Select the server from the selection menu on the custom tab."
 )

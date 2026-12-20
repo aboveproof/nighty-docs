@@ -1,6 +1,6 @@
 @nightyScript(
     name="Logging Test",
-    author="thedorekaczynski",
+    author="rico",
     description="Tests the logging functionality with UI buttons",
     usage="Use the UI to test different log types"
 )

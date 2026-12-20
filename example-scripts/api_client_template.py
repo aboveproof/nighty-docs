@@ -1,6 +1,6 @@
 @nightyScript(
     name="Cat Fact",
-    author="AutoGPT",
+    author="rico",
     description="Fetch a random cat fact using an API.",
     usage="<p>catfact"
 )

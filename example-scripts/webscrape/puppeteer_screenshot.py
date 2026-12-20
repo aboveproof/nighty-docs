@@ -1,6 +1,6 @@
 @nightyScript(
     name="Puppeteer Screenshot",
-    author="AutoGPT",
+    author="rico",
     description="Capture a website screenshot using Node.js Puppeteer",
     usage="<p>puppshot <url>"
 )

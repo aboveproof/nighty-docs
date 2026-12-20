@@ -1,6 +1,6 @@
 @nightyScript(
     name="Server Channel Selector",
-    author="thedorekaczynski",
+    author="rico",
     description="Demonstrates server and channel selection in UI",
     usage="Use the UI to select servers and channels"
 )

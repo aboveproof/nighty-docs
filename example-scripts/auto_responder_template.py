@@ -1,6 +1,6 @@
 @nightyScript(
     name="Hello Responder",
-    author="AutoGPT",
+    author="rico",
     description="Automatically replies to greetings.",
     usage="No commands"
 )

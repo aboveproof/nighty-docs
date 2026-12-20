@@ -1,6 +1,6 @@
 @nightyScript(
     name="Wave Sticker",
-    author="AutoGPT",
+    author="rico",
     description="Send the wave sticker.",
     usage="<p>wave"
 )

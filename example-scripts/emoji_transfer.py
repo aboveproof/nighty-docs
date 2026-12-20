@@ -1,6 +1,6 @@
 @nightyScript(
     name="Emoji Transfer",
-    author="AutoGPT",
+    author="rico",
     description="Transfer emojis from one server to another with cooldowns and logging.",
     usage="<p>transferemojis <source_server_id> <target_server_id>"
 )

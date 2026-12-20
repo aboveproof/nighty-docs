@@ -1,6 +1,6 @@
 @nightyScript(
     name="Embed Example",
-    author="thedorekaczynski",
+    author="rico",
     description="Demonstrates message sending with embeds",
     usage="<p>embed <title> | <content> [| <image_url>]"
 )

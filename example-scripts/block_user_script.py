@@ -1,6 +1,6 @@
 @nightyScript(
     name="Block User",
-    author="AutoGPT",
+    author="rico",
     description="Block a user by ID or mention.",
     usage="<p>block <user>"
 )

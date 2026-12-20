@@ -1,6 +1,6 @@
 @nightyScript(
     name="Emoji",
-    author="AutoGPT",
+    author="rico",
     description="Send custom emojis by ID.",
     usage="<p>emoji <id>"
 )

@@ -1,6 +1,6 @@
 @nightyScript(
     name="Delete Logger",
-    author="AutoGPT",
+    author="rico",
     description="Log deleted messages to a channel.",
     usage="No commands"
 )

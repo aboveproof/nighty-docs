@@ -1,6 +1,6 @@
 @nightyScript(
     name="Config Example",
-    author="thedorekaczynski",
+    author="rico",
     description="Demonstrates the use of getConfigData and updateConfigData functions",
     usage="<p>config get <key> OR <p>config set <key> <value>"
 )

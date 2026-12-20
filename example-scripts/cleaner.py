@@ -1,6 +1,6 @@
 @nightyScript(
     name="Rapid Message Cleaner v1.0",
-    author="thedorekaczynski",
+    author="rico",
     description="Rapidly deletes your messages sent in the past 3 minutes",
     usage="<p>clean - Starts the cleanup process"
 )

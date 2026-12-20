@@ -1,6 +1,6 @@
 @nightyScript(
     name="Async Example",
-    author="thedorekaczynski",
+    author="rico",
     description="Demonstrates asynchronous operations",
     usage="<p>async <url> OR <p>async sleep <seconds>"
 )

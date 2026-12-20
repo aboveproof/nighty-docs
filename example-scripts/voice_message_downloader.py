@@ -1,6 +1,6 @@
 @nightyScript(
     name="Voice Message Downloader",
-    author="AutoGPT",
+    author="rico",
     description="Download voice message audio by message link or ID.",
     usage="<p>voicedl <message_id_or_link>"
 )

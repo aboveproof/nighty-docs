@@ -1,6 +1,6 @@
 @nightyScript(
     name="JSON Storage Example",
-    author="thedorekaczynski",
+    author="rico",
     description="Demonstrates the use of JSON storage for persistent data",
     usage="<p>json add <item> OR <p>json remove <item> OR <p>json list"
 )

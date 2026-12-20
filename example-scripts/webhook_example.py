@@ -1,6 +1,6 @@
 @nightyScript(
     name="Webhook Example",
-    author="thedorekaczynski",
+    author="rico",
     description="Demonstrates webhook integration",
     usage="<p>webhook set <url> OR <p>webhook send <message> OR <p>webhook status"
 )

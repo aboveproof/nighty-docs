@@ -1,6 +1,6 @@
 @nightyScript(
     name="Role Cloner",
-    author="AutoGPT",
+    author="rico",
     description="Clone a role and its icon to another server.",
     usage="<p>clonerole <role_id> <target_server_id>"
 )

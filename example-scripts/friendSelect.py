@@ -1,6 +1,6 @@
 @nightyScript(
     name="Friend Select",
-    author="thedorekaczynski",
+    author="rico",
     description="Select a friend from a dropdown menu.",
     usage="Select the friend from the selection menu on the custom tab."
 )

@@ -1,6 +1,6 @@
 @nightyScript(
     name="Server Analytics",
-    author="thedorekaczynski",
+    author="rico",
     description="Discord server member tracking and analytics system with growth trends",
     usage="""<p>analytics snapshot - Take a server snapshot
 <p>analytics report - Generate a server analytics report

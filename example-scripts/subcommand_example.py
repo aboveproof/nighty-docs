@@ -1,6 +1,6 @@
 @nightyScript(
     name="Subcommand Example",
-    author="thedorekaczynski",
+    author="rico",
     description="Demonstrates the use of bot commands with subcommands",
     usage="<p>todo <subcommand> [args]"
 )

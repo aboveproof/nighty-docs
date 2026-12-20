@@ -1,6 +1,6 @@
 @nightyScript(
     name="Message Range Fetcher",
-    author="thedorekaczynski",
+    author="rico",
     description="Fetches all messages between two given message IDs in a channel.",
     usage="<p>between <message_id_start> <message_id_end>"
 )

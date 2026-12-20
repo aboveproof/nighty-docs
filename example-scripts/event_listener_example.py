@@ -1,6 +1,6 @@
 @nightyScript(
     name="Event Listener Example",
-    author="thedorekaczynski",
+    author="rico",
     description="Demonstrates the use of event listeners",
     usage="<p>event on/off OR <p>event status"
 )

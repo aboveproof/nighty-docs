@@ -1,6 +1,6 @@
 @nightyScript(
     name="Website Screenshot",
-    author="AutoGPT",
+    author="rico",
     description="Capture a screenshot of a website and send it as an image",
     usage="<p>screenshot <url>"
 )

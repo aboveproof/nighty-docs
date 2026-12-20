@@ -1,6 +1,6 @@
 @nightyScript(
     name="Mass Unban",
-    author="AutoGPT",
+    author="rico",
     description="Unban all users in the server with a delay between each unban.",
     usage="<p>massunban"
 )
